@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f2f3fd;color:#16163f;font-family:'Bricolage Grotesque',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#3b4be0}a:hover{color:#ff8a3d}
+input:focus{outline:3px solid #ffd23f;outline-offset:1px}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header style="background:#fff;border-bottom:2.5px solid #16163f;position:sticky;top:0;z-index:50">
+  <div style="max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:10px;cursor:pointer">
+      <div style="width:38px;height:38px;background:#ff8a3d;border:2.5px solid #16163f;border-radius:10px;box-shadow:3px 3px 0 #16163f;display:grid;place-items:center;font-family:'Silkscreen',monospace;font-size:13px;font-weight:700">DP</div>
+      <div style="font-weight:800;font-size:18px;letter-spacing:-0.02em">DP Arcade</div>
+    </div>
+    <nav style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+      <button onClick="{{ goHome }}" style="background:none;border:none;font:inherit;font-weight:700;font-size:14px;color:#16163f;padding:8px 10px;border-radius:8px;cursor:pointer" style-hover="background:#f2f3fd">Levels</button>
+      <button onClick="{{ goBoard }}" style="background:none;border:none;font:inherit;font-weight:700;font-size:14px;color:#16163f;padding:8px 10px;border-radius:8px;cursor:pointer" style-hover="background:#f2f3fd">Leaderboard</button>
+      <button onClick="{{ goProfile }}" style="background:none;border:none;font:inherit;font-weight:700;font-size:14px;color:#16163f;padding:8px 10px;border-radius:8px;cursor:pointer" style-hover="background:#f2f3fd">My profile</button>
+      <sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ goProfile }}" style="display:flex;align-items:center;gap:8px;background:#fff4cc;border:2px solid #16163f;border-radius:10px;padding:6px 12px 6px 6px;font:inherit;font-weight:700;font-size:14px;color:#16163f;cursor:pointer;margin-left:6px">
+          <span style="width:26px;height:26px;border-radius:7px;background:#ffd23f;border:2px solid #16163f;display:grid;place-items:center;font-family:'Silkscreen',monospace;font-size:11px">{{ initial }}</span>{{ displayName }}
+        </button>
+      </sc-if>
+      <sc-if value="{{ loggedOut }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ goLogin }}" style="background:#16163f;color:#fff;border:2px solid #16163f;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;margin-left:6px" style-hover="background:#3b4be0;border-color:#3b4be0">Log in</button>
+      </sc-if>
+    </nav>
+  </div>
+</header>
+
+<main style="flex:1;width:100%;max-width:1120px;margin:0 auto;padding:40px 24px 64px">
+
+<!-- HOME -->
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Home" style="display:flex;flex-direction:column;gap:64px">
+  <section style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;justify-content:space-between">
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:22px;align-items:flex-start">
+      <span style="background:#ffd23f;border:2px solid #16163f;border-radius:999px;padding:5px 12px;font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase">Insert coin · Semester 2026</span>
+      <h1 style="margin:0;font-size:clamp(44px,7vw,76px);line-height:.95;font-weight:800;letter-spacing:-0.045em">Level up your<br><span style="display:inline-block;background:#ff8a3d;border:2.5px solid #16163f;border-radius:12px;padding:2px 12px 6px;margin:8px 0 6px -4px;transform:rotate(-1.5deg);box-shadow:4px 4px 0 #16163f">Digital Platforms</span><br>semester.</h1>
+      <p style="margin:0;font-size:17px;line-height:1.55;max-width:460px;color:#3a3a63;text-wrap:pretty">Every guest speaker session is a level. Play the mini-games, earn XP and badges, and climb the class leaderboard.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <button onClick="{{ openLevel1 }}" style="background:#ff8a3d;color:#16163f;border:2.5px solid #16163f;border-radius:10px;box-shadow:4px 4px 0 #16163f;padding:13px 22px;font:inherit;font-weight:800;font-size:16px;cursor:pointer" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 #16163f">Press start →</button>
+        <button onClick="{{ goBoard }}" style="background:#fff;color:#16163f;border:2.5px solid #16163f;border-radius:10px;padding:13px 22px;font:inherit;font-weight:800;font-size:16px;cursor:pointer" style-hover="background:#fff4cc">See leaderboard</button>
+      </div>
+    </div>
+    <div style="flex:0 1 340px;min-width:280px;background:#16163f;color:#fff;border-radius:18px;box-shadow:8px 8px 0 #3b4be0;padding:24px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:44px;height:44px;border-radius:10px;background:#ffd23f;color:#16163f;display:grid;place-items:center;font-family:'Silkscreen',monospace;font-weight:700;font-size:15px">P1</div>
+        <div><div style="font-weight:800;font-size:18px">{{ displayName }}</div><div style="font-size:12px;color:#c9cbf2">{{ playerTitle }}</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#c9cbf2"><span>Semester progress</span><span style="font-family:'Silkscreen',monospace;color:#fff">{{ levelsCleared }} / 6 levels</span></div>
+        <div style="height:14px;border-radius:999px;background:#2b2b5e;border:2px solid #4a4a86;overflow:hidden"><div style="height:100%;width:{{ semesterPct }}%;min-width:8%;background:#ff8a3d;border-radius:999px"></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+        <div style="background:#24245a;border-radius:10px;padding:12px 10px"><div style="font-family:'Silkscreen',monospace;color:#ffd23f;font-size:16px">{{ xp }}</div><div style="font-size:11px;color:#c9cbf2;margin-top:4px">XP earned</div></div>
+        <div style="background:#24245a;border-radius:10px;padding:12px 10px"><div style="font-family:'Silkscreen',monospace;color:#ffd23f;font-size:16px">{{ badgeCount }}</div><div style="font-size:11px;color:#c9cbf2;margin-top:4px">Badges</div></div>
+        <div style="background:#24245a;border-radius:10px;padding:12px 10px"><div style="font-family:'Silkscreen',monospace;color:#ffd23f;font-size:16px">#{{ myRank }}</div><div style="font-size:11px;color:#c9cbf2;margin-top:4px">Class rank</div></div>
+      </div>
+      <button onClick="{{ openLevel1 }}" style="background:#fff;color:#16163f;border:none;border-radius:10px;padding:12px;font:inherit;font-weight:800;font-size:14px;cursor:pointer" style-hover="background:#ffd23f">Continue: Level 1 ▶</button>
+      <sc-if value="{{ loggedOut }}" hint-placeholder-val="{{ true }}">
+        <div style="font-size:12px;color:#c9cbf2;text-align:center">Playing as guest · <span onClick="{{ goLogin }}" style="color:#ffd23f;cursor:pointer;text-decoration:underline">log in</span> to put your name on it</div>
+      </sc-if>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+      <div><div style="font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#3b4be0;margin-bottom:8px">Select your level</div><h2 style="margin:0;font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-0.03em">One level per guest speaker</h2></div>
+      <p style="margin:0;font-size:13px;line-height:1.5;color:#3a3a63;max-width:280px">New levels unlock after each session. Finish all games in a level to earn its badge.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <div style="flex:2 1 440px;min-width:0;background:#fff;border:2.5px solid #16163f;border-radius:18px;box-shadow:6px 6px 0 #16163f;padding:24px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="background:#16163f;color:#fff;border-radius:999px;padding:5px 11px;font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.12em">LEVEL 01 · 9 OCT</span>
+          <span style="background:#d6f5e3;color:#11713f;border:2px solid #11713f;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700">{{ l1Status }}</span>
+        </div>
+        <div><h3 style="margin:0 0 6px;font-size:26px;font-weight:800;letter-spacing:-0.03em">LaunchLab: Vibe Coding</h3><p style="margin:0;font-size:14px;line-height:1.5;color:#3a3a63">Claude Design, Claude Code, GitHub, Vercel and Supabase: from idea to a live website.</p></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
+          <sc-for list="{{ gameTabs }}" as="g" hint-placeholder-count="3">
+            <div onClick="{{ g.open }}" style="background:{{ g.tint }};border:2px solid #16163f;border-radius:12px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px" style-hover="transform:translateY(-2px);box-shadow:3px 3px 0 #16163f">
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Silkscreen',monospace;font-size:14px">{{ g.icon }}</span><span style="font-size:11px;font-weight:700;color:#11713f">{{ g.doneMark }}</span></div>
+              <div style="font-weight:800;font-size:15px">{{ g.label }}</div>
+              <div style="font-size:12px;line-height:1.35;color:#3a3a63">{{ g.sub }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <button onClick="{{ openLevel1 }}" style="background:#ff8a3d;color:#16163f;border:2.5px solid #16163f;border-radius:10px;box-shadow:4px 4px 0 #16163f;padding:11px 18px;font:inherit;font-weight:800;font-size:15px;cursor:pointer" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 #16163f">Play level 1 ▶</button>
+          <span style="font-size:13px;color:#3a3a63">{{ l1Done }} / 3 games cleared</span>
+        </div>
+      </div>
+      <sc-for list="{{ lockedLevels }}" as="lv" hint-placeholder-count="5">
+        <div style="flex:1 1 210px;min-height:230px;background:#e9eaf8;border:2.5px dashed #8e8fc0;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.14em;color:#5a5b8c">LEVEL {{ lv.num }}</span><span style="font-family:'Silkscreen',monospace;font-size:12px;color:#5a5b8c;border:2px solid #8e8fc0;border-radius:6px;padding:1px 6px">LOCKED</span></div>
+          <div><div style="font-weight:800;font-size:19px;color:#3a3a63">{{ lv.title }}</div><div style="font-size:12px;color:#5a5b8c;margin-top:4px">Unlocks after the session</div></div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <sc-if value="{{ showBoard }}" hint-placeholder-val="{{ true }}">
+  <section id="board" style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+    <div style="flex:2 1 440px;min-width:0;background:#fff;border:2.5px solid #16163f;border-radius:18px;box-shadow:6px 6px 0 #16163f;padding:24px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px"><h2 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-0.03em">Class leaderboard</h2><span style="background:#ffd23f;border:2px solid #16163f;border-radius:999px;padding:4px 10px;font-family:'Silkscreen',monospace;font-size:10px;letter-spacing:.12em">TOP PLAYERS</span></div>
+      <sc-for list="{{ board }}" as="r" hint-placeholder-count="5">
+        <div style="display:flex;align-items:center;gap:14px;background:{{ r.bg }};border:2px solid #16163f;border-radius:10px;padding:11px 14px;font-size:14px">
+          <span style="font-family:'Silkscreen',monospace;width:30px">#{{ r.rank }}</span>
+          <span style="flex:1;font-weight:{{ r.weight }}">{{ r.name }}</span>
+          <span style="font-family:'Silkscreen',monospace;font-size:13px">{{ r.xp }} XP</span>
+        </div>
+      </sc-for>
+      <div style="font-size:12px;color:#5a5b8c;margin-top:4px">{{ boardNote }}</div>
+    </div>
+    <div style="flex:1 1 280px;background:#ff8a3d;border:2.5px solid #16163f;border-radius:18px;box-shadow:6px 6px 0 #16163f;padding:24px;display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-0.03em">Badges to collect</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <sc-for list="{{ badgeList }}" as="b" hint-placeholder-count="6">
+          <div style="aspect-ratio:1;background:{{ b.bg }};border:2.5px {{ b.borderStyle }} #16163f;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px;text-align:center;opacity:{{ b.opacity }}">
+            <span style="font-size:20px;line-height:1">{{ b.icon }}</span>
+            <span style="font-size:11px;font-weight:700;line-height:1.15">{{ b.name }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+</div>
+</sc-if>
+
+<!-- LOGIN -->
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Login" style="display:flex;justify-content:center;padding-top:20px">
+  <div style="width:100%;max-width:440px;background:#fff;border:2.5px solid #16163f;border-radius:20px;box-shadow:8px 8px 0 #3b4be0;padding:30px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+      <span style="background:#ffd23f;border:2px solid #16163f;border-radius:999px;padding:5px 12px;font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.14em">PLAYER SELECT</span>
+      <h1 style="margin:0;font-size:36px;font-weight:800;letter-spacing:-0.04em">{{ loginTitle }}</h1>
+      <p style="margin:0;font-size:14px;color:#3a3a63;line-height:1.5">Save your XP, collect badges and get on the class leaderboard.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;background:#f2f3fd;border:2px solid #16163f;border-radius:12px;padding:4px;gap:4px">
+      <button onClick="{{ setLoginMode }}" style="background:{{ loginTabBg }};border:none;border-radius:8px;padding:10px;font:inherit;font-weight:800;font-size:14px;color:#16163f;cursor:pointer">Log in</button>
+      <button onClick="{{ setRegisterMode }}" style="background:{{ registerTabBg }};border:none;border-radius:8px;padding:10px;font:inherit;font-weight:800;font-size:14px;color:#16163f;cursor:pointer">Register</button>
+    </div>
+    <form onSubmit="{{ submitAuth }}" style="display:flex;flex-direction:column;gap:14px">
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700">Nickname or email
+        <input value="{{ form.id }}" onChange="{{ setId }}" placeholder="e.g. merge_master or you@essec.edu" autocomplete="username" style="font:inherit;font-size:15px;font-weight:500;padding:12px 14px;border:2px solid #16163f;border-radius:10px;background:#fff;color:#16163f">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700">Password
+        <input type="password" value="{{ form.pw }}" onChange="{{ setPw }}" placeholder="At least 6 characters" autocomplete="current-password" style="font:inherit;font-size:15px;font-weight:500;padding:12px 14px;border:2px solid #16163f;border-radius:10px;background:#fff;color:#16163f">
+      </label>
+      <sc-if value="{{ hasFormErr }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#ffe0e0;border:2px solid #c0283a;color:#8f1424;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600">{{ formErr }}</div>
+      </sc-if>
+      <button type="submit" style="background:#ff8a3d;color:#16163f;border:2.5px solid #16163f;border-radius:10px;box-shadow:4px 4px 0 #16163f;padding:13px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;margin-top:4px" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 #16163f">{{ submitLabel }}</button>
+    </form>
+    <button onClick="{{ goHome }}" style="background:none;border:none;font:inherit;font-size:13px;font-weight:700;color:#3b4be0;cursor:pointer;text-decoration:underline">Keep playing as guest</button>
+  </div>
+</div>
+</sc-if>
+
+<!-- SESSION 1 -->
+<sc-if value="{{ isSession }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Session 1 LaunchLab" style="display:flex;flex-direction:column;gap:28px">
+  <button onClick="{{ goHome }}" style="align-self:flex-start;background:none;border:none;font:inherit;font-size:14px;font-weight:700;color:#3b4be0;cursor:pointer;padding:0">← All levels</button>
+  <section style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+    <div style="flex:2 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px;justify-content:center">
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><span style="background:#16163f;color:#fff;border-radius:999px;padding:5px 11px;font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.12em">LEVEL 01 · 9 OCT</span><span style="background:#fff;border:2px solid #16163f;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap;flex-shrink:0">{{ l1Done }} / 3 cleared</span></div>
+      <h1 style="margin:0;font-size:clamp(36px,5.5vw,56px);font-weight:800;letter-spacing:-0.045em;line-height:1">LaunchLab: <span style="background:#ff8a3d;border:2.5px solid #16163f;border-radius:10px;padding:0 10px 4px;display:inline-block;transform:rotate(-1deg)">Vibe Coding</span></h1>
+      <p style="margin:0;font-size:16px;line-height:1.55;color:#3a3a63;max-width:520px;text-wrap:pretty">Design it, build it, push it, ship it. Three mini-games to lock in the workflow from Claude Design to a live Vercel link.</p>
+    </div>
+    <div style="flex:1 1 280px;background:#fff;border:2.5px solid #16163f;border-radius:16px;box-shadow:6px 6px 0 #16163f;padding:20px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.14em;color:#3b4be0">GUEST SPEAKERS</div>
+      <sc-for list="{{ speakers }}" as="s" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;border-radius:10px;background:{{ s.tint }};border:2px solid #16163f;display:grid;place-items:center;font-family:'Silkscreen',monospace;font-size:13px;font-weight:700">{{ s.ini }}</div>
+          <div><div style="font-weight:800;font-size:16px">{{ s.first }} <span style="letter-spacing:.02em">{{ s.last }}</span></div><div style="font-size:12px;color:#5a5b8c">LaunchLab</div></div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+    <sc-for list="{{ gameTabs }}" as="g" hint-placeholder-count="3">
+      <button onClick="{{ g.select }}" style="text-align:left;background:{{ g.tabBg }};border:2.5px solid #16163f;border-radius:14px;box-shadow:{{ g.tabShadow }};padding:14px 16px;font:inherit;color:#16163f;cursor:pointer;display:flex;align-items:center;gap:12px">
+        <span style="width:36px;height:36px;border-radius:9px;background:#fff;border:2px solid #16163f;display:grid;place-items:center;font-family:'Silkscreen',monospace;font-size:13px;flex-shrink:0">{{ g.icon }}</span>
+        <span style="flex:1;min-width:0"><span style="display:block;font-weight:800;font-size:16px">{{ g.label }}</span><span style="display:block;font-size:12px;color:#3a3a63">Best: {{ g.best }} {{ g.doneMark }}</span></span>
+      </button>
+    </sc-for>
+  </div>
+
+  <!-- GAME 1 -->
+  <sc-if value="{{ isG1 }}" hint-placeholder-val="{{ true }}">
+  <section data-screen-label="Git Flow Puzzle" style="background:#fff;border:2.5px solid #16163f;border-radius:20px;box-shadow:8px 8px 0 #16163f;padding:24px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+      <div><h2 style="margin:0 0 4px;font-size:28px;font-weight:800;letter-spacing:-0.03em">Git Flow Puzzle</h2><p style="margin:0;font-size:14px;color:#3a3a63">Drag each Git term onto its definition. On mobile: tap a term, then tap a slot.</p></div>
+      <div style="display:flex;gap:10px">
+        <div style="background:#16163f;color:#fff;border-radius:12px;padding:8px 14px;text-align:center"><div style="font-family:'Silkscreen',monospace;font-size:22px;color:#ffd23f">{{ g1.score }}</div><div style="font-size:11px;color:#c9cbf2">Score</div></div>
+        <div style="background:#f2f3fd;border:2px solid #16163f;border-radius:12px;padding:8px 14px;text-align:center"><div style="font-family:'Silkscreen',monospace;font-size:22px">{{ g1.miss }}</div><div style="font-size:11px;color:#5a5b8c">Misses</div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;min-height:52px;background:#f2f3fd;border:2px dashed #8e8fc0;border-radius:14px;padding:12px">
+      <sc-for list="{{ g1Tray }}" as="c" hint-placeholder-count="6">
+        <div draggable="true" onDragStart="{{ c.onDragStart }}" onClick="{{ c.onClick }}" style="background:{{ c.bg }};border:2.5px solid #16163f;border-radius:10px;box-shadow:3px 3px 0 #16163f;padding:9px 14px;font-weight:800;font-size:15px;cursor:grab;user-select:none">{{ c.t }}</div>
+      </sc-for>
+      <sc-if value="{{ g1TrayEmpty }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#5a5b8c;align-self:center">All terms placed.</div></sc-if>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+      <sc-for list="{{ g1Slots }}" as="s" hint-placeholder-count="6">
+        <div onDragOver="{{ s.onDragOver }}" onDrop="{{ s.onDrop }}" onClick="{{ s.onClick }}" style="background:{{ s.bg }};border:2.5px {{ s.borderStyle }} {{ s.borderColor }};border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:136px;cursor:pointer">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.12em;color:#3b4be0">STEP {{ s.num }}</span><span style="font-size:11px;font-weight:700;color:#5a5b8c">{{ s.group }}</span></div>
+          <div style="font-size:14px;line-height:1.45;flex:1">{{ s.d }}</div>
+          <div style="height:40px;border-radius:9px;border:2px {{ s.dropStyle }} #16163f;background:{{ s.dropBg }};display:grid;place-items:center;font-weight:800;font-size:15px">{{ s.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div style="font-size:14px;font-weight:700;color:{{ g1MsgColor }}">{{ g1Msg }}</div>
+      <button onClick="{{ resetG1 }}" style="background:#fff;border:2.5px solid #16163f;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800;font-size:14px;color:#16163f;cursor:pointer" style-hover="background:#fff4cc">↺ Restart</button>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- GAME 2 -->
+  <sc-if value="{{ isG2 }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Which File" style="background:#fff;border:2.5px solid #16163f;border-radius:20px;box-shadow:8px 8px 0 #16163f;padding:24px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+      <div><h2 style="margin:0 0 4px;font-size:28px;font-weight:800;letter-spacing:-0.03em">Which File?</h2><p style="margin:0;font-size:14px;color:#3a3a63">Structure, look or behaviour? Sort each task into the right file before time runs out. Keys 1 · 2 · 3 work too.</p></div>
+      <div style="display:flex;gap:10px">
+        <div style="background:#16163f;color:#fff;border-radius:12px;padding:8px 14px;text-align:center;min-width:72px"><div style="font-family:'Silkscreen',monospace;font-size:22px;color:#ffd23f">{{ g2.score }}</div><div style="font-size:11px;color:#c9cbf2">Score</div></div>
+        <div style="background:#f2f3fd;border:2px solid #16163f;border-radius:12px;padding:8px 14px;text-align:center;min-width:72px"><div style="font-family:'Silkscreen',monospace;font-size:22px">{{ g2.time }}s</div><div style="font-size:11px;color:#5a5b8c">Time</div></div>
+        <div style="background:#fff4cc;border:2px solid #16163f;border-radius:12px;padding:8px 14px;text-align:center;min-width:72px"><div style="font-family:'Silkscreen',monospace;font-size:22px">x{{ g2.streak }}</div><div style="font-size:11px;color:#5a5b8c">Streak</div></div>
+      </div>
+    </div>
+    <sc-if value="{{ g2Ready }}" hint-placeholder-val="{{ true }}">
+      <div style="background:#f2f3fd;border:2px dashed #8e8fc0;border-radius:16px;padding:36px 20px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+          <span style="background:#fff1c2;border:2px solid #16163f;border-radius:8px;padding:6px 10px;font-family:monospace;font-weight:700">index.html <span style="font-family:inherit;font-weight:400">= words &amp; structure</span></span>
+          <span style="background:#e3e6ff;border:2px solid #16163f;border-radius:8px;padding:6px 10px;font-family:monospace;font-weight:700">styles.css <span style="font-weight:400">= the look</span></span>
+          <span style="background:#ffe0d1;border:2px solid #16163f;border-radius:8px;padding:6px 10px;font-family:monospace;font-weight:700">script.js <span style="font-weight:400">= behaviour</span></span>
+        </div>
+        <div style="font-size:15px;color:#3a3a63">{{ g2Secs }} seconds · +10 per hit, streak bonus · −5 per miss</div>
+        <button onClick="{{ startG2 }}" style="background:#ff8a3d;color:#16163f;border:2.5px solid #16163f;border-radius:10px;box-shadow:4px 4px 0 #16163f;padding:14px 28px;font:inherit;font-weight:800;font-size:18px;cursor:pointer" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 #16163f">Play ▶</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ g2Playing }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div style="height:12px;border-radius:999px;background:#e9eaf8;border:2px solid #16163f;overflow:hidden"><div style="height:100%;width:{{ g2TimePct }}%;background:{{ g2BarColor }};transition:width .25s linear"></div></div>
+        <div style="background:#16163f;color:#fff;border-radius:16px;padding:34px 20px;text-align:center;display:flex;flex-direction:column;gap:10px">
+          <div style="font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.14em;color:#c9cbf2">WHICH FILE DO YOU OPEN TO…</div>
+          <div style="font-size:clamp(22px,3.5vw,32px);font-weight:800;letter-spacing:-0.02em;text-wrap:balance">{{ g2Prompt }}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+          <sc-for list="{{ g2Choices }}" as="ch" hint-placeholder-count="3">
+            <button onClick="{{ ch.onClick }}" style="background:{{ ch.bg }};border:2.5px solid #16163f;border-radius:14px;box-shadow:4px 4px 0 #16163f;padding:18px 12px;font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:18px;color:#16163f;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 #16163f">{{ ch.file }}<span style="font-family:'Silkscreen',monospace;font-size:10px;color:#5a5b8c">KEY {{ ch.key }}</span></button>
+          </sc-for>
+        </div>
+        <div style="min-height:22px;text-align:center;font-weight:800;font-size:15px;color:{{ g2FbColor }}">{{ g2Fb }}</div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ g2Over }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff4cc;border:2.5px solid #16163f;border-radius:16px;padding:32px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
+        <div style="font-family:'Silkscreen',monospace;font-size:12px;letter-spacing:.14em">TIME'S UP</div>
+        <div style="font-size:56px;font-weight:800;letter-spacing:-0.04em;line-height:1">{{ g2.score }} pts</div>
+        <div style="font-size:15px;color:#3a3a63">{{ g2.hits }} right · {{ g2.misses }} wrong · best {{ g2Best }}</div>
+        <div style="font-size:14px;font-weight:700">{{ g2OverMsg }}</div>
+        <button onClick="{{ startG2 }}" style="background:#ff8a3d;color:#16163f;border:2.5px solid #16163f;border-radius:10px;box-shadow:4px 4px 0 #16163f;padding:12px 24px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;margin-top:6px" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 #16163f">Play again ▶</button>
+      </div>
+    </sc-if>
+  </section>
+  </sc-if>
+
+  <!-- GAME 3 -->
+  <sc-if value="{{ isG3 }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Ship It" style="background:#fff;border:2.5px solid #16163f;border-radius:20px;box-shadow:8px 8px 0 #16163f;padding:24px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+      <div><h2 style="margin:0 0 4px;font-size:28px;font-weight:800;letter-spacing:-0.03em">Ship It!</h2><p style="margin:0;font-size:14px;color:#3a3a63">Put the pipeline in order: Design → Build → GitHub → Vercel. Drag cards or use the arrows, then hit Ship it. Each wrong check costs 50.</p></div>
+      <div style="display:flex;gap:10px">
+        <div style="background:#16163f;color:#fff;border-radius:12px;padding:8px 14px;text-align:center"><div style="font-family:'Silkscreen',monospace;font-size:22px;color:#ffd23f">{{ g3.score }}</div><div style="font-size:11px;color:#c9cbf2">Score</div></div>
+        <div style="background:#f2f3fd;border:2px solid #16163f;border-radius:12px;padding:8px 14px;text-align:center"><div style="font-family:'Silkscreen',monospace;font-size:22px">{{ g3.tries }}</div><div style="font-size:11px;color:#5a5b8c">Checks</div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <span style="background:#fff1c2;border:2px solid #16163f;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700">Design</span>
+      <span style="background:#e3e6ff;border:2px solid #16163f;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700">Build</span>
+      <span style="background:#ffe0d1;border:2px solid #16163f;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700">GitHub</span>
+      <span style="background:#d6f5e3;border:2px solid #16163f;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700">Vercel</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{ g3Items }}" as="it" hint-placeholder-count="8">
+        <div draggable="true" onDragStart="{{ it.onDragStart }}" onDragOver="{{ it.onDragOver }}" onDrop="{{ it.onDrop }}" style="display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid {{ it.border }};border-radius:12px;box-shadow:3px 3px 0 {{ it.border }};padding:10px 12px;cursor:grab">
+          <span style="font-family:'Silkscreen',monospace;font-size:14px;width:26px;text-align:center">{{ it.pos }}</span>
+          <span style="background:{{ it.tint }};border:2px solid #16163f;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;flex-shrink:0">{{ it.stage }}</span>
+          <span style="flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.35">{{ it.t }}</span>
+          <span style="font-size:16px;font-weight:800;color:{{ it.border }};width:18px">{{ it.mark }}</span>
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <button onClick="{{ it.up }}" style="width:30px;height:22px;border:2px solid #16163f;border-radius:6px;background:#f2f3fd;font-size:11px;cursor:pointer;color:#16163f;padding:0" style-hover="background:#ffd23f">▲</button>
+            <button onClick="{{ it.down }}" style="width:30px;height:22px;border:2px solid #16163f;border-radius:6px;background:#f2f3fd;font-size:11px;cursor:pointer;color:#16163f;padding:0" style-hover="background:#ffd23f">▼</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div style="font-size:14px;font-weight:700;color:{{ g3MsgColor }}">{{ g3Msg }}</div>
+      <div style="display:flex;gap:10px">
+        <button onClick="{{ resetG3 }}" style="background:#fff;border:2.5px solid #16163f;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800;font-size:14px;color:#16163f;cursor:pointer" style-hover="background:#fff4cc">↺ Shuffle</button>
+        <button onClick="{{ checkG3 }}" style="background:#ff8a3d;color:#16163f;border:2.5px solid #16163f;border-radius:10px;box-shadow:4px 4px 0 #16163f;padding:10px 20px;font:inherit;font-weight:800;font-size:15px;cursor:pointer" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 #16163f">Ship it 🚀</button>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+</div>
+</sc-if>
+
+<!-- PROFILE -->
+<sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Profile" style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+  <div style="flex:1 1 300px;background:#16163f;color:#fff;border-radius:20px;box-shadow:8px 8px 0 #3b4be0;padding:26px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="width:64px;height:64px;border-radius:14px;background:#ffd23f;color:#16163f;display:grid;place-items:center;font-family:'Silkscreen',monospace;font-size:26px;font-weight:700">{{ initial }}</div>
+      <div style="min-width:0"><div style="font-weight:800;font-size:24px;letter-spacing:-0.02em;overflow-wrap:anywhere">{{ displayName }}</div><div style="font-size:13px;color:#c9cbf2">{{ playerTitle }}</div></div>
+    </div>
+    <div style="background:#24245a;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Silkscreen',monospace;font-size:30px;color:#ffd23f">{{ xp }} XP</span><span style="font-size:12px;color:#c9cbf2">{{ nextTitleLabel }}</span></div>
+      <div style="height:14px;border-radius:999px;background:#16163f;border:2px solid #4a4a86;overflow:hidden"><div style="height:100%;width:{{ nextPct }}%;background:#ff8a3d;border-radius:999px"></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+      <div style="background:#24245a;border-radius:10px;padding:12px 10px"><div style="font-family:'Silkscreen',monospace;color:#ffd23f;font-size:18px">{{ badgeCount }}</div><div style="font-size:11px;color:#c9cbf2;margin-top:4px">Badges</div></div>
+      <div style="background:#24245a;border-radius:10px;padding:12px 10px"><div style="font-family:'Silkscreen',monospace;color:#ffd23f;font-size:18px">{{ levelsCleared }}/6</div><div style="font-size:11px;color:#c9cbf2;margin-top:4px">Levels</div></div>
+      <div style="background:#24245a;border-radius:10px;padding:12px 10px"><div style="font-family:'Silkscreen',monospace;color:#ffd23f;font-size:18px">#{{ myRank }}</div><div style="font-size:11px;color:#c9cbf2;margin-top:4px">Rank</div></div>
+    </div>
+    <sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ logout }}" style="background:transparent;color:#fff;border:2px solid #4a4a86;border-radius:10px;padding:10px;font:inherit;font-weight:700;font-size:14px;cursor:pointer" style-hover="border-color:#ffd23f">Log out</button>
+    </sc-if>
+    <sc-if value="{{ loggedOut }}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{ goLogin }}" style="background:#ff8a3d;color:#16163f;border:none;border-radius:10px;padding:12px;font:inherit;font-weight:800;font-size:14px;cursor:pointer">Log in to save progress</button>
+    </sc-if>
+  </div>
+  <div style="flex:2 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px">
+    <div style="background:#fff;border:2.5px solid #16163f;border-radius:18px;box-shadow:6px 6px 0 #16163f;padding:24px;display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-0.03em">Badges</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px">
+        <sc-for list="{{ badgeList }}" as="b" hint-placeholder-count="6">
+          <div style="background:{{ b.bg }};border:2.5px {{ b.borderStyle }} #16163f;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;opacity:{{ b.opacity }}">
+            <span style="font-size:24px;line-height:1">{{ b.icon }}</span>
+            <span style="font-weight:800;font-size:14px">{{ b.name }}</span>
+            <span style="font-size:12px;color:#3a3a63;line-height:1.35">{{ b.desc }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="background:#fff;border:2.5px solid #16163f;border-radius:18px;box-shadow:6px 6px 0 #16163f;padding:24px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-0.03em">Level 01 · LaunchLab</h2><span style="font-family:'Silkscreen',monospace;font-size:12px">{{ l1Done }}/3</span></div>
+      <sc-for list="{{ gameTabs }}" as="g" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:12px;background:{{ g.tint }};border:2px solid #16163f;border-radius:12px;padding:12px 14px">
+          <span style="font-family:'Silkscreen',monospace;font-size:13px;width:26px">{{ g.icon }}</span>
+          <span style="flex:1;font-weight:800;font-size:15px">{{ g.label }}</span>
+          <span style="font-family:'Silkscreen',monospace;font-size:13px">{{ g.best }} XP</span>
+          <button onClick="{{ g.open }}" style="background:#fff;border:2px solid #16163f;border-radius:8px;padding:6px 12px;font:inherit;font-weight:800;font-size:13px;color:#16163f;cursor:pointer" style-hover="background:#ffd23f">{{ g.cta }}</button>
+        </div>
+      </sc-for>
+      <div style="font-size:12px;color:#5a5b8c">Levels 02–06 unlock after each guest speaker session.</div>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+</main>
+<footer style="border-top:2px solid #d9daf0;padding:20px 24px;text-align:center;font-size:12px;color:#5a5b8c">Louann's Digital Platforms Arcade · ESSEC · Semester 2026</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;whichFileSeconds&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;20&quot;,&quot;30&quot;,&quot;45&quot;],&quot;default&quot;:&quot;30&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Games&quot;},&quot;confetti&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Games&quot;},&quot;showLeaderboard&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Homepage&quot;}}">
+class Component extends DCLogic {
+  static KEY = 'dpArcade.v1';
+  static TERMS = [
+    { t: 'Fork', g: 'Grab a project', d: "Make your own copy of someone else's repo on your GitHub account." },
+    { t: 'Clone', g: 'Grab a project', d: 'Copy a repo from GitHub down onto your computer to edit it locally.' },
+    { t: 'Commit', g: 'Save & upload', d: 'Save a snapshot of your changes with a short note. Local only, not on GitHub yet.' },
+    { t: 'Push', g: 'Save & upload', d: 'Send the commits saved on your computer up to GitHub.' },
+    { t: 'Pull Request', g: 'Team up', d: 'Propose your changes and ask teammates to review them first.' },
+    { t: 'Merge', g: 'Team up', d: 'Approve the changes and combine them into the main project.' }
+  ];
+  static PROMPTS = [
+    ['change the text on the main button', 0], ['add a new heading to the page', 0], ['add a paragraph about the course', 0], ['insert a photo of your team', 0], ['add a link to your GitHub profile', 0], ['add input fields to a sign-up form', 0], ['add a new section with three cards', 0],
+    ['make the button orange', 1], ['change the font of the headings', 1], ['add more space between sections', 1], ['make the layout stack on a phone', 1], ['round the corners of the cards', 1], ['change the background colour', 1], ['make links turn blue on hover', 1],
+    ['make the button do something when clicked', 2], ['show a message when the form is submitted', 2], ['open the menu when the burger icon is tapped', 2], ['run a countdown timer on the page', 2], ['check the email field before submitting', 2], ['launch confetti when a player wins', 2], ['add to the score when a player answers', 2]
+  ];
+  static FILES = ['index.html', 'styles.css', 'script.js'];
+  static FILE_TINTS = ['#fff1c2', '#e3e6ff', '#ffe0d1'];
+  static STAGE_TINT = { Design: '#fff1c2', Build: '#e3e6ff', GitHub: '#ffe0d1', Vercel: '#d6f5e3' };
+  static STEPS = [
+    { s: 'Design', t: 'Describe how your site should look in Claude Design (no code needed)' },
+    { s: 'Design', t: 'Open Share → "Handoff to Claude Code…"' },
+    { s: 'Build', t: 'Claude Code turns the design into real, working files' },
+    { s: 'GitHub', t: 'Create a new public repository on github.com' },
+    { s: 'GitHub', t: 'Ask Claude Code to commit everything and push to your repo URL' },
+    { s: 'Vercel', t: 'Sign in to Vercel with GitHub and import the repo' },
+    { s: 'Vercel', t: 'Click Deploy and get your live public link' },
+    { s: 'Vercel', t: 'Push a change: Vercel rebuilds the live site automatically' }
+  ];
+  static BADGES = [
+    { id: 'git', name: 'Git Ninja', icon: '★', desc: 'Clear the Git Flow Puzzle' },
+    { id: 'file', name: 'File Whisperer', icon: '◆', desc: 'Score 80+ in Which File?' },
+    { id: 'ship', name: 'Deploy Master', icon: '▲', desc: 'Ship the full pipeline in order' },
+    { id: 'l1', name: 'Level 01 Clear', icon: '●', desc: 'Finish all three LaunchLab games' }
+  ];
+  static RIVALS = [{ n: 'pixel_paula', xp: 980 }, { n: 'commit_carl', xp: 760 }, { n: 'merge_maya', xp: 540 }, { n: 'deploy_dan', xp: 310 }];
+  static TITLES = [[0, 'Rookie builder'], [300, 'Junior shipper'], [700, 'Pro deployer'], [1100, 'Arcade legend']];
+
+  shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  load() {
+    try { const d = JSON.parse(localStorage.getItem(Component.KEY)); if (d) return { user: null, best: { git: 0, file: 0, ship: 0 }, done: {}, badges: [], users: {}, ...d }; } catch (e) {}
+    return { user: null, best: { git: 0, file: 0, ship: 0 }, done: {}, badges: [], users: {} };
+  }
+  save(data) { try { localStorage.setItem(Component.KEY, JSON.stringify(data)); } catch (e) {} this.setState({ data }); }
+  newG1() { return { tray: this.shuffle(Component.TERMS.map(x => x.t)), placed: Array(6).fill(null), sel: null, score: 0, miss: 0, wrong: -1, done: false }; }
+  newG3() { let o; do { o = this.shuffle([0, 1, 2, 3, 4, 5, 6, 7]); } while (o.every((v, i) => v === i)); return { order: o, score: 400, tries: 0, checked: false, done: false }; }
+
+  state = { page: 'home', game: 'git', data: this.load(), mode: 'login', form: { id: '', pw: '' }, formErr: '',
+    g1: this.newG1(), g2: { phase: 'ready', time: 30, score: 0, streak: 0, hits: 0, misses: 0, prompt: null, fb: null, newBest: false }, g3: this.newG3() };
+
+  componentDidMount() {
+    this.onKey = (e) => {
+      if (this.state.page === 'session' && this.state.game === 'file' && this.state.g2.phase === 'playing' && ['1', '2', '3'].includes(e.key)) this.answerG2(+e.key - 1);
+    };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); clearInterval(this.timer); clearTimeout(this.wrongT); }
+
+  go(page, game) {
+    this.setState(game ? { page, game } : { page });
+    window.scrollTo(0, 0);
+  }
+  confetti() {
+    if (this.props.confetti === false) return;
+    const c = document.createElement('canvas');
+    c.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999';
+    c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+    const ctx = c.getContext('2d'), cols = ['#ff8a3d', '#ffd23f', '#3b4be0', '#2fbf71', '#ff5c8a'];
+    const ps = Array.from({ length: 180 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 240, y: innerHeight * .4, vx: (Math.random() - .5) * 18, vy: -Math.random() * 16 - 5, s: 7 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .35, c: cols[Math.floor(Math.random() * cols.length)] }));
+    const t0 = performance.now();
+    const step = (t) => {
+      ctx.clearRect(0, 0, c.width, c.height);
+      ps.forEach(p => { p.vy += .38; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); });
+      if (t - t0 < 3200) requestAnimationFrame(step); else c.remove();
+    };
+    requestAnimationFrame(step);
+  }
+  finish(key, score, badge) {
+    const d = { ...this.state.data, best: { ...this.state.data.best }, done: { ...this.state.data.done }, badges: [...this.state.data.badges] };
+    const newBest = score > (d.best[key] || 0);
+    if (newBest) d.best[key] = score;
+    if (badge) { d.done[key] = true; if (!d.badges.includes(badge)) d.badges.push(badge); }
+    if (d.done.git && d.done.file && d.done.ship && !d.badges.includes('l1')) d.badges.push('l1');
+    this.save(d);
+    if (badge || newBest) this.confetti();
+    return newBest;
+  }
+
+  // Game 1
+  tryPlace(i, term) {
+    const g = this.state.g1;
+    if (!term || g.placed[i] || g.done) return;
+    if (Component.TERMS[i].t === term) {
+      const placed = [...g.placed]; placed[i] = term;
+      const tray = g.tray.filter(t => t !== term);
+      const score = g.score + 100, done = tray.length === 0;
+      this.setState({ g1: { ...g, placed, tray, score, sel: null, wrong: -1, done } });
+      if (done) this.finish('git', score, 'git');
+    } else {
+      clearTimeout(this.wrongT);
+      this.setState({ g1: { ...g, score: Math.max(0, g.score - 25), miss: g.miss + 1, wrong: i, sel: null } });
+      this.wrongT = setTimeout(() => this.setState(s => ({ g1: { ...s.g1, wrong: -1 } })), 700);
+    }
+  }
+
+  // Game 2
+  nextPrompt(prev) { let p; do { p = Component.PROMPTS[Math.floor(Math.random() * Component.PROMPTS.length)]; } while (prev && p[0] === prev[0]); return p; }
+  startG2() {
+    const secs = parseInt(this.props.whichFileSeconds ?? '30', 10) || 30;
+    clearInterval(this.timer);
+    this.endAt = Date.now() + secs * 1000; this.secs = secs;
+    this.setState({ g2: { phase: 'playing', time: secs, score: 0, streak: 0, hits: 0, misses: 0, prompt: this.nextPrompt(), fb: null, newBest: false } });
+    this.timer = setInterval(() => {
+      const left = Math.max(0, Math.ceil((this.endAt - Date.now()) / 1000));
+      if (left <= 0) {
+        clearInterval(this.timer);
+        const g = this.state.g2;
+        const newBest = this.finish('file', g.score, g.score >= 80 ? 'file' : null);
+        this.setState({ g2: { ...this.state.g2, phase: 'over', time: 0, newBest } });
+      } else if (left !== this.state.g2.time) this.setState(s => ({ g2: { ...s.g2, time: left } }));
+    }, 150);
+  }
+  answerG2(k) {
+    const g = this.state.g2; if (g.phase !== 'playing') return;
+    const ok = g.prompt[1] === k;
+    if (ok) {
+      const pts = 10 + g.streak * 2;
+      this.setState({ g2: { ...g, score: g.score + pts, streak: g.streak + 1, hits: g.hits + 1, prompt: this.nextPrompt(g.prompt), fb: { ok, text: '✓ ' + Component.FILES[k] + '  +' + pts } } });
+    } else {
+      this.setState({ g2: { ...g, score: Math.max(0, g.score - 5), streak: 0, misses: g.misses + 1, prompt: this.nextPrompt(g.prompt), fb: { ok, text: '✗ That one lives in ' + Component.FILES[g.prompt[1]] + '  −5' } } });
+    }
+  }
+
+  // Game 3
+  moveG3(from, to) {
+    const g = this.state.g3; if (g.done || to < 0 || to > 7 || from === to) return;
+    const order = [...g.order]; const [x] = order.splice(from, 1); order.splice(to, 0, x);
+    this.setState({ g3: { ...g, order, checked: false } });
+  }
+  checkG3() {
+    const g = this.state.g3; if (g.done) return;
+    if (g.order.every((v, i) => v === i)) { this.setState({ g3: { ...g, done: true, checked: true, tries: g.tries + 1 } }); this.finish('ship', g.score, 'ship'); }
+    else this.setState({ g3: { ...g, checked: true, tries: g.tries + 1, score: Math.max(100, g.score - 50) } });
+  }
+
+  // Auth (local demo; swap for Supabase later)
+  submitAuth(e) {
+    e.preventDefault();
+    const id = this.state.form.id.trim(), pw = this.state.form.pw, d = this.state.data, users = { ...(d.users || {}) };
+    if (!id || !pw) return this.setState({ formErr: 'Enter a nickname or email and a password.' });
+    if (this.state.mode === 'register') {
+      if (pw.length < 6) return this.setState({ formErr: 'Password needs at least 6 characters.' });
+      if (users[id.toLowerCase()]) return this.setState({ formErr: 'That player already exists. Try logging in.' });
+      users[id.toLowerCase()] = { pw: btoa(unescape(encodeURIComponent(pw))) };
+    } else {
+      const u = users[id.toLowerCase()];
+      if (!u) return this.setState({ formErr: 'No player with that name yet. Register first.' });
+      if (u.pw !== btoa(unescape(encodeURIComponent(pw)))) return this.setState({ formErr: 'Wrong password. Try again.' });
+    }
+    this.save({ ...d, users, user: id });
+    this.setState({ form: { id: '', pw: '' }, formErr: '' });
+    this.go('profile');
+  }
+
+  renderVals() {
+    const { page, game, data, g1, g2, g3, mode, form, formErr } = this.state;
+    const T = Component;
+    const best = data.best || {}, done = data.done || {};
+    const xp = (best.git || 0) + (best.file || 0) + (best.ship || 0);
+    const user = data.user;
+    const displayName = user ? (user.includes('@') ? user.split('@')[0] : user) : 'Guest player';
+    let ti = 0; T.TITLES.forEach((t, i) => { if (xp >= t[0]) ti = i; });
+    const next = T.TITLES[ti + 1];
+    const playerTitle = 'Level ' + (ti + 1) + ' · ' + T.TITLES[ti][1];
+    const nextPct = next ? Math.round((xp - T.TITLES[ti][0]) / (next[0] - T.TITLES[ti][0]) * 100) : 100;
+    const levelsCleared = data.badges.includes('l1') ? 1 : 0;
+    const l1Done = ['git', 'file', 'ship'].filter(k => done[k]).length;
+    const rows = [...T.RIVALS.map(r => ({ name: r.n, xp: r.xp, you: false })), { name: displayName + ' (you)', xp, you: true }].sort((a, b) => b.xp - a.xp);
+    const myRank = rows.findIndex(r => r.you) + 1;
+    const rowBg = ['#fff4cc', '#e3e6ff', '#ffe0d1'];
+    const board = rows.map((r, i) => ({ rank: i + 1, name: r.name, xp: r.xp, bg: r.you ? '#d6f5e3' : (rowBg[i] || '#fff'), weight: r.you ? 800 : 600 }));
+
+    const gameDefs = [
+      { id: 'git', label: 'Git Flow Puzzle', sub: 'Drag fork, clone, commit, push, PR, merge', icon: '<>', tint: '#fff1c2' },
+      { id: 'file', label: 'Which File?', sub: 'HTML, CSS or JS speed round', icon: '{}', tint: '#e3e6ff' },
+      { id: 'ship', label: 'Ship It!', sub: 'Order the deploy pipeline', icon: '>>', tint: '#ffe0d1' }
+    ];
+    const gameTabs = gameDefs.map(g => ({ ...g, best: best[g.id] || 0, doneMark: done[g.id] ? '✓ cleared' : '', cta: done[g.id] ? 'Replay' : 'Play',
+      tabBg: game === g.id ? g.tint : '#fff', tabShadow: game === g.id ? '4px 4px 0 #16163f' : 'none',
+      select: () => this.setState({ game: g.id }), open: () => this.go('session', g.id) }));
+
+    const g1Tray = g1.tray.map(t => ({ t, bg: g1.sel === t ? '#ffd23f' : '#fff',
+      onDragStart: (e) => { this.dragTerm = t; try { e.dataTransfer.setData('text/plain', t); } catch (x) {} },
+      onClick: () => this.setState({ g1: { ...this.state.g1, sel: this.state.g1.sel === t ? null : t } }) }));
+    const g1Slots = T.TERMS.map((x, i) => {
+      const filled = !!g1.placed[i], wrong = g1.wrong === i;
+      return { num: i + 1, d: x.d, group: x.g, label: filled ? g1.placed[i] : (g1.sel ? 'Tap to place' : 'Drop here'),
+        bg: wrong ? '#ffe0e0' : filled ? '#d6f5e3' : '#fff', borderColor: wrong ? '#c0283a' : filled ? '#11713f' : '#16163f', borderStyle: 'solid',
+        dropStyle: filled ? 'solid' : 'dashed', dropBg: filled ? '#fff' : '#f2f3fd',
+        onDragOver: (e) => e.preventDefault(),
+        onDrop: (e) => { e.preventDefault(); let t = this.dragTerm; try { t = e.dataTransfer.getData('text/plain') || t; } catch (x) {} this.tryPlace(i, t); },
+        onClick: () => this.tryPlace(i, this.state.g1.sel) };
+    });
+    const g1Msg = g1.done ? 'Repo mastered! +' + g1.score + ' XP · Git Ninja unlocked' : g1.wrong >= 0 ? 'Not quite — that costs 25.' : g1.sel ? 'Now tap the matching step.' : '+100 per correct match, −25 per miss';
+    const g1MsgColor = g1.done ? '#11713f' : g1.wrong >= 0 ? '#c0283a' : '#3a3a63';
+
+    const secs = parseInt(this.props.whichFileSeconds ?? '30', 10) || 30;
+    const g2Choices = T.FILES.map((f, k) => ({ file: f, key: k + 1, bg: T.FILE_TINTS[k], onClick: () => this.answerG2(k) }));
+    const g2TimePct = g2.phase === 'playing' ? Math.round(g2.time / (this.secs || secs) * 100) : 100;
+
+    const g3Items = g3.order.map((idx, pos) => {
+      const st = T.STEPS[idx], right = idx === pos;
+      const border = g3.checked ? (right ? '#11713f' : '#c0283a') : '#16163f';
+      return { pos: pos + 1, t: st.t, stage: st.s, tint: T.STAGE_TINT[st.s], border, mark: g3.checked ? (right ? '✓' : '✗') : '',
+        up: () => this.moveG3(pos, pos - 1), down: () => this.moveG3(pos, pos + 1),
+        onDragStart: () => { this.dragPos = pos; }, onDragOver: (e) => e.preventDefault(),
+        onDrop: (e) => { e.preventDefault(); if (this.dragPos != null) this.moveG3(this.dragPos, pos); this.dragPos = null; } };
+    });
+    const nRight = g3.order.filter((v, i) => v === i).length;
+    const g3Msg = g3.done ? 'Shipped! Your site is live. +' + g3.score + ' XP · Deploy Master unlocked' : g3.checked ? nRight + ' / 8 in the right spot. Fix the red ones.' : 'Tip: nothing is a website until Vercel builds it.';
+    const g3MsgColor = g3.done ? '#11713f' : g3.checked ? '#c0283a' : '#3a3a63';
+
+    const badgeList = [...T.BADGES.map(b => {
+      const earned = data.badges.includes(b.id);
+      return { ...b, bg: earned ? '#fff' : '#fff8f0', borderStyle: earned ? 'solid' : 'dashed', opacity: earned ? 1 : .6, icon: earned ? b.icon : '?' };
+    }), { name: 'Level 02', icon: '?', desc: 'Unlocks after session 2', bg: '#fff8f0', borderStyle: 'dashed', opacity: .6 }, { name: 'Level 03', icon: '?', desc: 'Unlocks after session 3', bg: '#fff8f0', borderStyle: 'dashed', opacity: .6 }];
+
+    return {
+      isHome: page === 'home', isLogin: page === 'login', isSession: page === 'session', isProfile: page === 'profile',
+      loggedIn: !!user, loggedOut: !user, displayName, initial: displayName[0].toUpperCase(), playerTitle,
+      xp, badgeCount: data.badges.length, myRank, levelsCleared, semesterPct: Math.round(levelsCleared / 6 * 100),
+      nextPct, nextTitleLabel: next ? (next[0] - xp) + ' XP to ' + next[1] : 'Max title',
+      l1Done, l1Status: l1Done === 3 ? 'Cleared ✓' : 'Unlocked',
+      gameTabs, lockedLevels: [2, 3, 4, 5, 6].map(n => ({ num: '0' + n, title: '[Guest speaker TBA]' })),
+      board, boardNote: user ? 'Classmate scores are demo data until the class database is connected.' : 'Log in to save your scores and appear on the board.',
+      badgeList, showBoard: this.props.showLeaderboard !== false,
+      speakers: [{ first: 'Ybo', last: 'YANG', ini: 'YY', tint: '#fff1c2' }, { first: 'Nirvan', last: 'ANAND', ini: 'NA', tint: '#e3e6ff' }, { first: 'Rishabh', last: 'MODI', ini: 'RM', tint: '#ffe0d1' }],
+      goHome: () => this.go('home'), goLogin: () => this.go('login'), goProfile: () => this.go('profile'),
+      goBoard: () => { this.setState({ page: 'home' }); setTimeout(() => { const el = document.getElementById('board'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }, 60); },
+      openLevel1: () => this.go('session'),
+      logout: () => { this.save({ ...data, user: null }); this.go('home'); },
+      loginTitle: mode === 'login' ? 'Welcome back, player' : 'New player? Join in', submitLabel: mode === 'login' ? 'Log in ▶' : 'Create player ▶',
+      loginTabBg: mode === 'login' ? '#ffd23f' : 'transparent', registerTabBg: mode === 'register' ? '#ffd23f' : 'transparent',
+      setLoginMode: () => this.setState({ mode: 'login', formErr: '' }), setRegisterMode: () => this.setState({ mode: 'register', formErr: '' }),
+      form, formErr, hasFormErr: !!formErr,
+      setId: (e) => this.setState({ form: { ...this.state.form, id: e.target.value } }), setPw: (e) => this.setState({ form: { ...this.state.form, pw: e.target.value } }),
+      submitAuth: (e) => this.submitAuth(e),
+      isG1: game === 'git', isG2: game === 'file', isG3: game === 'ship',
+      g1, g1Tray, g1Slots, g1TrayEmpty: g1.tray.length === 0, g1Msg, g1MsgColor, resetG1: () => this.setState({ g1: this.newG1() }),
+      g2, g2Ready: g2.phase === 'ready', g2Playing: g2.phase === 'playing', g2Over: g2.phase === 'over', g2Secs: secs,
+      g2Prompt: g2.prompt ? g2.prompt[0] + '?' : '', g2Choices, g2TimePct, g2BarColor: g2.time <= 5 ? '#e5484d' : '#ff8a3d',
+      g2Fb: g2.fb ? g2.fb.text : '', g2FbColor: g2.fb && !g2.fb.ok ? '#c0283a' : '#11713f', g2Best: best.file || 0,
+      g2OverMsg: g2.newBest ? 'New personal best!' : g2.score >= 80 ? 'File Whisperer level.' : 'Reach 80 to earn File Whisperer.',
+      startG2: () => this.startG2(),
+      g3, g3Items, g3Msg, g3MsgColor, resetG3: () => this.setState({ g3: this.newG3() }), checkG3: () => this.checkG3()
+    };
+  }
+}
+</script>
+</body>
+</html>
