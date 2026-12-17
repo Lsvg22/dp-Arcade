@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 2 · Nick Goh · AI Marketing Team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=DM+Sans:wght@400;500;700&amp;family=Silkscreen&amp;display=swap">
+<style>
+body{margin:0;background:#F3F7EE}
+a{color:#FFD23F}a:hover{color:#FFFFFF}
+button{font:inherit}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="page">
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #14123A; background: #F3F7EE; min-height: 100vh">
+
+<header style="background: #0E3B17; color: #FFFFFF; border-bottom: 3px solid #14123A">
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px 24px 44px; display: flex; flex-direction: column; gap: 28px">
+<nav style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 4px; font-weight: 700; text-decoration: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+Back to the arcade
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; padding: 8px 14px; border-radius: 999px; background: #164D21; border: 2px solid #5FA86A">XP {{xp}}</span>
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; padding: 8px 14px; border-radius: 999px; background: #164D21; border: 2px solid #5FA86A">Games cleared {{cleared}} / 3</span>
+</div>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; font-family: 'Silkscreen', monospace; font-size: 14px; padding: 8px 14px; border-radius: 999px; background: #FFD23F; color: #14123A; border: 2px solid #14123A">Level 02 · Guest speaker · 30 Oct</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(56px, 9vw, 120px); line-height: 0.9; letter-spacing: -0.04em; color: #FFD23F">Nick Goh</h1>
+<p style="margin: 0; font-size: 18px; color: #CFE5CF">CEO, INSPIRO Consulting · CMO, Yellow Pages Singapore · Marketing Lead, YP Academy</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; border: 3px solid #FFD23F; border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; box-shadow: 6px 6px 0 #000000; background: #164D21">
+<span style="font-family: 'Silkscreen', monospace; font-size: 13px; color: #FFD23F">Session topic</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.1">Building an AI Marketing Team</span>
+<span style="font-size: 15px; color: #CFE5CF">A lite agentic workflow with Claude</span>
+</div>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 36px 24px 80px; display: flex; flex-direction: column; gap: 28px">
+
+<div role="tablist" aria-label="Level 2 games" style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.go}}" style="flex: 1 1 220px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border: 3px solid #14123A; border-radius: 16px; cursor: pointer; text-align: left; background: {{t.bg}}; color: {{t.fg}}; box-shadow: {{t.shadow}}">
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Silkscreen', monospace; font-size: 12px">{{t.num}}</span>
+<span style="font-weight: 700; font-size: 18px">{{t.label}}</span>
+</span>
+<span style="font-family: 'Silkscreen', monospace; font-size: 13px">{{t.status}}</span>
+</button>
+</sc-for>
+</div>
+
+<sc-if value="{{isHire}}" hint-placeholder-val="{{ true }}">
+<section style="background: #FFFFFF; border: 3px solid #14123A; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 22px; box-shadow: 8px 8px 0 #14123A">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">Hire the Agent</h2>
+<p style="margin: 0; color: #3B3961; font-size: 16px">A ticket lands on the team board. Which member of the AI marketing team picks it up?</p>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; padding: 8px 12px; border-radius: 10px; background: #F3F7EE; border: 2px solid #14123A">Score {{hire.score}}</span>
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; padding: 8px 12px; border-radius: 10px; background: #FFD23F; border: 2px solid #14123A">Streak x{{hire.streak}}</span>
+</div>
+</div>
+
+<sc-if value="{{hire.playing}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="height: 12px; border-radius: 999px; background: #E3EBDD; overflow: hidden; border: 2px solid #14123A"><div style="height: 100%; width: {{hire.pct}}; background: #2E8B3E"></div></div>
+<div style="border: 3px dashed #14123A; border-radius: 20px; padding: 24px; background: #FFF8DB; display: flex; flex-direction: column; gap: 10px; transform: rotate(-0.6deg)">
+<span style="font-family: 'Silkscreen', monospace; font-size: 13px; color: #6B5300">Ticket {{hire.num}} / {{hire.total}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2">{{hire.task}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px">
+<sc-for list="{{hire.roles}}" as="r" hint-placeholder-count="7">
+<button type="button" onClick="{{r.pick}}" style="min-height: 64px; padding: 14px 16px; border: 3px solid #14123A; border-radius: 14px; cursor: pointer; font-weight: 700; font-size: 16px; text-align: left; background: {{r.bg}}; opacity: {{r.op}}">{{r.name}}</button>
+</sc-for>
+</div>
+<sc-if value="{{hire.answered}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 18px 20px; border-radius: 16px; border: 3px solid #14123A; background: {{hire.fbBg}}">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 800; font-size: 18px">{{hire.fbTitle}}</span>
+<span style="font-size: 15px">{{hire.why}}</span>
+</div>
+<button type="button" onClick="{{hire.next}}" style="min-height: 48px; padding: 12px 22px; border: 3px solid #14123A; border-radius: 12px; background: #14123A; color: #FFFFFF; font-weight: 700; cursor: pointer">{{hire.nextLabel}}</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{hire.finished}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding: 24px; border-radius: 20px; background: #0E3B17; color: #FFFFFF">
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; color: #FFD23F">Team assembled</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px">{{hire.score}} / {{hire.total}} tickets routed</span>
+<span style="font-size: 16px; color: #CFE5CF">The handoff chain: Brief Writer → Brief Validator → Strategist → You → Designer + Copywriter → Reviewer.</span>
+<button type="button" onClick="{{hire.restart}}" style="min-height: 48px; padding: 12px 22px; border: 3px solid #FFD23F; border-radius: 12px; background: #FFD23F; color: #14123A; font-weight: 700; cursor: pointer">Play again</button>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{isRed}}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border: 3px solid #14123A; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 22px; box-shadow: 8px 8px 0 #14123A">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 760px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">Red Pen Validator</h2>
+<p style="margin: 0; color: #3B3961; font-size: 16px">You are the Brief Validator, opened in a new chat with fresh eyes. Tap every line that would fail your check of objective, audience, message and metric. There are {{red.total}} flaws.</p>
+</div>
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; padding: 8px 12px; border-radius: 10px; background: #F3F7EE; border: 2px solid #14123A">Flagged {{red.flagged}}</span>
+</div>
+
+<div style="border: 3px solid #14123A; border-radius: 20px; overflow: hidden">
+<div style="background: #14123A; color: #FFFFFF; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+<span style="font-weight: 700">Draft brief · Terra handbag social launch</span>
+<span style="font-family: 'Silkscreen', monospace; font-size: 13px; color: #FFD23F">From: Brief Writer</span>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{red.lines}}" as="l" hint-placeholder-count="8">
+<button type="button" onClick="{{l.toggle}}" aria-pressed="{{l.flagged}}" style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; width: 100%; min-height: 56px; padding: 14px 20px; border: none; border-top: 2px solid #E3EBDD; cursor: pointer; text-align: left; background: {{l.bg}}">
+<span style="flex: 0 0 150px; font-family: 'Silkscreen', monospace; font-size: 13px; color: #3B3961">{{l.label}}</span>
+<span style="flex: 1 1 320px; font-size: 17px; text-decoration: {{l.deco}}">{{l.text}}</span>
+<span style="font-family: 'Silkscreen', monospace; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: {{l.tagBg}}; color: {{l.tagFg}}">{{l.tag}}</span>
+<sc-if value="{{l.showWhy}}" hint-placeholder-val="{{ false }}">
+<span style="flex: 1 1 100%; font-size: 14px; color: #14123A; padding-left: 166px">{{l.why}}</span>
+</sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{red.open}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{red.submit}}" style="align-self: flex-start; min-height: 52px; padding: 14px 26px; border: 3px solid #14123A; border-radius: 14px; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 17px; cursor: pointer; box-shadow: 4px 4px 0 #14123A">Send verdict to the Brief Writer</button>
+</sc-if>
+<sc-if value="{{red.done}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 20px; border-radius: 16px; background: #0E3B17; color: #FFFFFF">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px">{{red.caught}} / {{red.total}} flaws caught · {{red.falseA}} false alarms</span>
+<span style="color: #CFE5CF">A validator returns a verdict and the top fixes. Then you approve the brief and save it to the knowledge base.</span>
+</div>
+<button type="button" onClick="{{red.restart}}" style="min-height: 48px; padding: 12px 22px; border: 3px solid #FFD23F; border-radius: 12px; background: #FFD23F; color: #14123A; font-weight: 700; cursor: pointer">Try again</button>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{isScore}}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border: 3px solid #14123A; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 22px; box-shadow: 8px 8px 0 #14123A">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 760px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">Higher or Lower: Creative Score</h2>
+<p style="margin: 0; color: #3B3961; font-size: 16px">The Reviewer scored each execution out of 10 through three agency lenses: BBH, Ogilvy and McCann. Can you guess which one scored higher?</p>
+</div>
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; padding: 8px 12px; border-radius: 10px; background: #FFD23F; border: 2px solid #14123A">Round {{sc.roundNum}} / 3 · {{sc.pts}} pts</span>
+</div>
+
+<sc-if value="{{sc.isHL}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<sc-for list="{{sc.cards}}" as="c" hint-placeholder-count="2">
+<div style="border: 3px solid #14123A; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px; background: {{c.bg}}">
+<span style="font-family: 'Silkscreen', monospace; font-size: 13px; color: #3B3961">{{c.kind}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.1">{{c.name}}</span>
+<span style="font-size: 15px; line-height: 1.5; color: #2A2850">{{c.desc}}</span>
+<sc-if value="{{c.hidden}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{c.pick}}" style="min-height: 52px; padding: 12px 20px; border: 3px solid #14123A; border-radius: 14px; background: #2E8B3E; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer; box-shadow: 4px 4px 0 #14123A">This one scored higher</button>
+</sc-if>
+<sc-if value="{{c.shown}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Silkscreen', monospace; font-size: 40px; color: #14123A">{{c.score}}<span style="font-size: 18px"> / 10</span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 999px; background: #FFFFFF; border: 2px solid #14123A">BBH {{c.bbh}}</span>
+<span style="font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 999px; background: #FFFFFF; border: 2px solid #14123A">Ogilvy {{c.ogilvy}}</span>
+<span style="font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 999px; background: #FFFFFF; border: 2px solid #14123A">McCann {{c.mccann}}</span>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{sc.isMC}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px">The Reviewer named one change that lifts both posts the most. Which one?</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+<sc-for list="{{sc.opts}}" as="o" hint-placeholder-count="4">
+<button type="button" onClick="{{o.pick}}" style="min-height: 72px; padding: 14px 18px; border: 3px solid #14123A; border-radius: 14px; text-align: left; font-weight: 700; font-size: 16px; cursor: pointer; background: {{o.bg}}; opacity: {{o.op}}">{{o.text}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{sc.answered}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 18px 20px; border-radius: 16px; border: 3px solid #14123A; background: {{sc.fbBg}}">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 800; font-size: 18px">{{sc.fbTitle}}</span>
+<span style="font-size: 15px">{{sc.lesson}}</span>
+</div>
+<button type="button" onClick="{{sc.next}}" style="min-height: 48px; padding: 12px 22px; border: 3px solid #14123A; border-radius: 12px; background: #14123A; color: #FFFFFF; font-weight: 700; cursor: pointer">{{sc.nextLabel}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{sc.finished}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding: 24px; border-radius: 20px; background: #0E3B17; color: #FFFFFF">
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; color: #FFD23F">Creative review complete</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px">{{sc.pts}} / 3 calls right</span>
+<span style="font-size: 16px; color: #CFE5CF">The lesson: show the idea in the picture, not only in the headline.</span>
+<button type="button" onClick="{{sc.restart}}" style="min-height: 48px; padding: 12px 22px; border: 3px solid #FFD23F; border-radius: 12px; background: #FFD23F; color: #14123A; font-weight: 700; cursor: pointer">Play again</button>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 24px; border: 3px solid #14123A; border-radius: 24px; background: #FFD23F; box-shadow: 8px 8px 0 #14123A">
+<span style="width: 72px; height: 72px; border-radius: 20px; background: #0E3B17; display: flex; align-items: center; justify-content: center">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFD23F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"></path></svg>
+</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px">Badge unlocked</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px">Agent Boss</span>
+</div>
+</div>
+</sc-if>
+
+</main>
+</div>
+</template>
+<script src="js/engine.js"></script>
+<script src="js/level2.js"></script>
+</body>
+</html>

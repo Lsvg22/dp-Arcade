@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 6 · Yin Wen · Decoding the TikTok Effect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=DM+Sans:wght@400;500;700&amp;family=Silkscreen&amp;display=swap">
+<style>
+body{margin:0;background:#111114}
+a{color:#FFFFFF}a:hover{color:#25F4EE}
+button{font:inherit}
+@keyframes l6spin{from{transform:rotate(0deg)}to{transform:rotate(var(--end))}}
+@keyframes l6pop{0%{transform:scale(0.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes l6float{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-70px);opacity:0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="page">
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #FFFFFF; background: #111114; min-height: 100vh">
+
+<header style="background: #000000; border-bottom: 3px solid #25F4EE">
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px 24px 44px; display: flex; flex-direction: column; gap: 28px">
+<nav style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 4px; font-weight: 700; text-decoration: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+Back to the arcade
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; padding: 8px 14px; border-radius: 999px; background: #1C1C22; border: 2px solid #25F4EE">XP {{xp}}</span>
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; padding: 8px 14px; border-radius: 999px; background: #1C1C22; border: 2px solid #FE2C55">Games cleared {{cleared}} / 3</span>
+</div>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; font-family: 'Silkscreen', monospace; font-size: 14px; padding: 8px 14px; border-radius: 999px; background: #FE2C55; color: #FFFFFF">Level 06 · Guest speaker · TikTok</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(64px, 10vw, 136px); line-height: 0.9; letter-spacing: -0.04em; color: #FFFFFF; text-shadow: -4px -3px 0 #25F4EE, 4px 3px 0 #FE2C55">Yin Wen</h1>
+<p style="margin: 0; font-size: 18px; color: #C9C9D6">Head of Global Accounts, APAC &amp; METAP · TikTok</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; border: 3px solid #FFFFFF; border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; box-shadow: -5px -5px 0 #25F4EE, 5px 5px 0 #FE2C55; background: #1C1C22">
+<span style="font-family: 'Silkscreen', monospace; font-size: 13px; color: #25F4EE">Session topic</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1">Decoding the TikTok Effect</span>
+<span style="font-size: 15px; color: #C9C9D6">Full-funnel impact, content, creators, sales and what’s next with AI</span>
+</div>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 36px 24px 80px; display: flex; flex-direction: column; gap: 28px">
+
+<div role="tablist" aria-label="Level 6 games" style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.go}}" style="flex: 1 1 220px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border: 3px solid {{t.border}}; border-radius: 16px; cursor: pointer; text-align: left; background: {{t.bg}}; color: {{t.fg}}">
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Silkscreen', monospace; font-size: 12px">{{t.num}}</span>
+<span style="font-weight: 700; font-size: 18px">{{t.label}}</span>
+</span>
+<span style="font-family: 'Silkscreen', monospace; font-size: 13px">{{t.status}}</span>
+</button>
+</sc-for>
+</div>
+
+<sc-if value="{{isWheel}}" hint-placeholder-val="{{ true }}">
+<section style="background: #1C1C22; border: 3px solid #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 720px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">Spin the For You Wheel</h2>
+<p style="margin: 0; color: #C9C9D6; font-size: 16px">Each slice is one part of Yin Wen’s talk. Spin, see where the wheel lands, and answer a question on that topic. Five spins in total.</p>
+</div>
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; padding: 8px 12px; border-radius: 10px; background: #25F4EE; color: #000000">Spin {{wh.num}} / 5 · {{wh.pts}} pts</span>
+</div>
+
+<sc-if value="{{wh.playing}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 0 1 340px; min-width: 0; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px">
+<div style="position: relative; width: 300px; height: 320px">
+<svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; top: 0; left: 132px; z-index: 2"><path d="M12 22L3 4h18z" fill="#FFFFFF" stroke="#000000" stroke-width="2"></path></svg>
+<div style="position: absolute; top: 20px; left: 0; width: 300px; height: 300px; border-radius: 50%; border: 6px solid #FFFFFF; box-sizing: border-box; background: conic-gradient(#FE2C55 0 72deg, #25F4EE 72deg 144deg, #FFC23D 144deg 216deg, #A078FF 216deg 288deg, #7CE0A3 288deg 360deg); --end: {{wh.rot}}; transform: rotate({{wh.rot}}); animation: {{wh.anim}}"></div>
+<div style="position: absolute; top: 140px; left: 120px; width: 60px; height: 60px; border-radius: 50%; background: #000000; border: 4px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Silkscreen', monospace; font-size: 14px">FYP</div>
+</div>
+<button type="button" onClick="{{wh.spin}}" disabled="{{wh.cantSpin}}" style="min-width: 220px; min-height: 56px; padding: 14px 28px; border: 3px solid #FFFFFF; border-radius: 999px; background: {{wh.spinBg}}; color: #000000; font-weight: 800; font-size: 20px; cursor: pointer; box-shadow: -4px -4px 0 #25F4EE, 4px 4px 0 #FE2C55">{{wh.spinLabel}}</button>
+</div>
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{wh.legend}}" as="g" hint-placeholder-count="5">
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #000000; border: 2px solid {{g.border}}; font-size: 14px; font-weight: 700">
+<span style="width: 14px; height: 14px; border-radius: 50%; background: {{g.color}}"></span>{{g.name}}
+</span>
+</sc-for>
+</div>
+<sc-if value="{{wh.idle}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 28px; border-radius: 20px; border: 3px dashed #4A4A58; color: #C9C9D6; font-size: 18px">Press <strong style="color: #FFFFFF">Spin</strong> to get your first question.</div>
+</sc-if>
+<sc-if value="{{wh.spinning}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 28px; border-radius: 20px; background: #000000; font-family: 'Silkscreen', monospace; font-size: 22px; color: #25F4EE">Spinning…</div>
+</sc-if>
+<sc-if value="{{wh.landed}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px; animation: l6pop 0.35s ease-out">
+<div style="padding: 22px; border-radius: 20px; background: #000000; border: 3px solid {{wh.catColor}}; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Silkscreen', monospace; font-size: 13px; color: {{wh.catColor}}">Landed on · {{wh.cat}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25">{{wh.q}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
+<sc-for list="{{wh.opts}}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{o.pick}}" style="min-height: 60px; padding: 12px 16px; border: 3px solid #FFFFFF; border-radius: 14px; font-weight: 800; font-size: 17px; cursor: pointer; text-align: left; background: {{o.bg}}; color: {{o.fg}}; opacity: {{o.op}}">{{o.text}}</button>
+</sc-for>
+</div>
+<sc-if value="{{wh.answered}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 18px; border-radius: 14px; background: {{wh.fbBg}}; color: #000000; display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 800; font-size: 18px">{{wh.fbTitle}}</span>
+<span style="font-size: 15px">{{wh.why}}</span>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{wh.finished}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding: 24px; border-radius: 20px; background: #000000; border: 3px solid #25F4EE">
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; color: #25F4EE">Wheel complete</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px">{{wh.pts}} / 5 correct</span>
+<span style="font-size: 16px; color: #C9C9D6">TikTok’s mission: inspire creativity and bring joy. New form of expression, new form of marketing.</span>
+<button type="button" onClick="{{wh.restart}}" style="min-height: 48px; padding: 12px 22px; border: 3px solid #FFFFFF; border-radius: 12px; background: #25F4EE; color: #000000; font-weight: 700; cursor: pointer">Spin again</button>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{isLie}}" hint-placeholder-val="{{ false }}">
+<section style="background: #1C1C22; border: 3px solid #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 720px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">Two Truths and a Lie</h2>
+<p style="margin: 0; color: #C9C9D6; font-size: 16px">Three “videos” on your feed. Two are true facts from the talk and one is fake. Tap the lie to report it.</p>
+</div>
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; padding: 8px 12px; border-radius: 10px; background: #FE2C55">Round {{li.num}} / {{li.total}} · {{li.pts}} lies caught</span>
+</div>
+
+<sc-if value="{{li.playing}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<sc-for list="{{li.cards}}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{c.pick}}" style="position: relative; min-height: 300px; padding: 20px; border: 3px solid {{c.border}}; border-radius: 26px; cursor: pointer; text-align: left; background: {{c.bg}}; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; gap: 12px">
+<span style="display: flex; justify-content: space-between; align-items: center; width: 100%">
+<span style="font-family: 'Silkscreen', monospace; font-size: 12px; color: #C9C9D6">@{{c.handle}}</span>
+<span style="font-family: 'Silkscreen', monospace; font-size: 12px; padding: 4px 8px; border-radius: 8px; background: {{c.tagBg}}; color: #000000">{{c.tag}}</span>
+</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.2">{{c.text}}</span>
+<span style="display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: 13px; color: #C9C9D6">
+<span>{{c.likes}} likes</span>
+<span>Tap to report</span>
+</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{li.answered}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 18px 20px; border-radius: 16px; background: {{li.fbBg}}; color: #000000">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 800; font-size: 18px">{{li.fbTitle}}</span>
+<span style="font-size: 15px">{{li.why}}</span>
+</div>
+<button type="button" onClick="{{li.next}}" style="min-height: 48px; padding: 12px 22px; border: 3px solid #000000; border-radius: 12px; background: #000000; color: #FFFFFF; font-weight: 700; cursor: pointer">{{li.nextLabel}}</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{li.finished}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding: 24px; border-radius: 20px; background: #000000; border: 3px solid #FE2C55">
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; color: #FE2C55">Feed moderated</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px">{{li.pts}} / {{li.total}} lies caught</span>
+<span style="font-size: 16px; color: #C9C9D6">Creators make ads more memorable and more believable, and that trust drives results.</span>
+<button type="button" onClick="{{li.restart}}" style="min-height: 48px; padding: 12px 22px; border: 3px solid #FFFFFF; border-radius: 12px; background: #FE2C55; color: #FFFFFF; font-weight: 700; cursor: pointer">Play again</button>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{isLive}}" hint-placeholder-val="{{ false }}">
+<section style="background: #1C1C22; border: 3px solid #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 760px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">LIVE Shop Tycoon</h2>
+<p style="margin: 0; color: #C9C9D6; font-size: 16px">You’re launching a skincare brand’s first TikTok Shop sale. Make one decision per round and watch the viewers, comments and game GMV react. Target: 100K GMV.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px">
+<div style="flex: 0 1 320px; min-width: 0; margin: 0 auto; width: 300px; height: 560px; border-radius: 40px; border: 8px solid #000000; background: linear-gradient(180deg, #2B2B35 0%, #0E0E12 100%); box-sizing: border-box; padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: -6px -6px 0 #25F4EE, 6px 6px 0 #FE2C55; position: relative; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 6px; background: #FE2C55">LIVE</span>
+<span style="font-family: 'Silkscreen', monospace; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,0.55)">{{lv.viewers}} watching</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<span style="font-family: 'Silkscreen', monospace; font-size: 12px; color: #25F4EE">Game GMV</span>
+<span style="font-family: 'Silkscreen', monospace; font-size: 40px">{{lv.gmv}}</span>
+<div style="width: 200px; height: 12px; border-radius: 999px; background: #000000; overflow: hidden; border: 2px solid #FFFFFF"><div style="height: 100%; width: {{lv.pct}}; background: linear-gradient(90deg, #25F4EE, #FE2C55)"></div></div>
+<span style="font-size: 12px; color: #C9C9D6">Target 100K</span>
+</div>
+<div style="position: absolute; right: 14px; bottom: 120px; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{lv.hearts}}" as="h" hint-placeholder-count="3">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="animation: l6float 1.4s ease-out {{h.delay}} forwards"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z" fill="{{h.color}}"></path></svg>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{lv.chat}}" as="m" hint-placeholder-count="3">
+<span style="align-self: flex-start; max-width: 230px; font-size: 13px; padding: 6px 10px; border-radius: 12px; background: rgba(0,0,0,0.6)"><strong style="color: {{m.color}}">{{m.user}}</strong> {{m.text}}</span>
+</sc-for>
+</div>
+</div>
+
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{lv.playing}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Silkscreen', monospace; font-size: 13px; color: #25F4EE">Round {{lv.num}} / 4</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.2">{{lv.q}}</span>
+<sc-for list="{{lv.opts}}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{o.pick}}" style="min-height: 64px; padding: 14px 18px; border: 3px solid #FFFFFF; border-radius: 16px; text-align: left; font-weight: 700; font-size: 17px; cursor: pointer; background: {{o.bg}}; color: {{o.fg}}; opacity: {{o.op}}">{{o.text}}</button>
+</sc-for>
+<sc-if value="{{lv.answered}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 18px 20px; border-radius: 16px; background: {{lv.fbBg}}; color: #000000">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 800; font-size: 18px">{{lv.fbTitle}}</span>
+<span style="font-size: 15px">{{lv.why}}</span>
+</div>
+<button type="button" onClick="{{lv.next}}" style="min-height: 48px; padding: 12px 22px; border: 3px solid #000000; border-radius: 12px; background: #000000; color: #FFFFFF; font-weight: 700; cursor: pointer">{{lv.nextLabel}}</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{lv.finished}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding: 24px; border-radius: 20px; background: #000000; border: 3px solid {{lv.endBorder}}">
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; color: {{lv.endBorder}}">{{lv.endTag}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px">{{lv.gmv}} game GMV</span>
+<span style="font-size: 16px; color: #C9C9D6">The playbook: lead with a hero SKU, work with creators, go LIVE, then bundle the hero SKU with a new item to boost GMV.</span>
+<button type="button" onClick="{{lv.restart}}" style="min-height: 48px; padding: 12px 22px; border: 3px solid #FFFFFF; border-radius: 12px; background: #25F4EE; color: #000000; font-weight: 700; cursor: pointer">Go LIVE again</button>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 24px; border: 3px solid #FFFFFF; border-radius: 24px; background: #000000; box-shadow: -6px -6px 0 #25F4EE, 6px 6px 0 #FE2C55">
+<span style="width: 72px; height: 72px; border-radius: 20px; background: #FE2C55; display: flex; align-items: center; justify-content: center">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>
+</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Silkscreen', monospace; font-size: 14px; color: #25F4EE">Badge unlocked</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px">Trend Setter</span>
+</div>
+</div>
+</sc-if>
+
+</main>
+</div>
+</template>
+<script src="js/engine.js"></script>
+<script src="js/level6.js"></script>
+</body>
+</html>
